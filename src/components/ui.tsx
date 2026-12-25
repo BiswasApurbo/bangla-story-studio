@@ -123,6 +123,7 @@ export function TextField({
         <input
           {...a}
           {...props}
+          data-autofocus={props.autoFocus || undefined}
           value={value}
           onChange={(e) => onValue(e.target.value)}
           className={cx(inputClass, inputClassName)}
@@ -147,6 +148,7 @@ export function TextArea({
         <textarea
           {...a}
           {...props}
+          data-autofocus={props.autoFocus || undefined}
           rows={rows}
           value={value}
           onChange={(e) => onValue(e.target.value)}
@@ -367,7 +369,11 @@ export function Dialog({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
+    if (open && !el.open) {
+      el.showModal();
+      // React focuses autoFocus fields before the dialog is shown, which the browser ignores.
+      el.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    }
     if (!open && el.open) el.close();
   }, [open]);
   return (

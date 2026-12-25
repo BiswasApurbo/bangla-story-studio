@@ -83,6 +83,14 @@ describe("deletes", () => {
     expect(undone.stories[0].channelId).toBe("demo_ch_story");
     expect(undoChange(after, before, after)).toEqual(before);
   });
+  it("undo restores a story's scenes even after its title was edited", () => {
+    const before = demo();
+    const after = patchItem(before, "stories", "demo_story_family", { scenes: [] });
+    const later = patchItem(after, "stories", "demo_story_family", { title: "নতুন নাম" });
+    const story = undoChange(later, before, after).stories[0];
+    expect(story.title).toBe("নতুন নাম");
+    expect(story.scenes).toEqual(before.stories[0].scenes);
+  });
   it("undo removes what an action added", () => {
     const before = data();
     const after = addItem(before, "channels", channel());
@@ -97,6 +105,10 @@ describe("demo", () => {
     const clean = removeDemo(d);
     expect(hasDemo(clean)).toBe(false);
     expect(clean).toEqual(data());
+  });
+  it("editing a sample makes it the user's own", () => {
+    const d = patchItem(demo(), "stories", "demo_story_family", { title: "আমার গল্প" });
+    expect(removeDemo(d).stories.map((s) => [s.title, s.demo])).toEqual([["আমার গল্প", false]]);
   });
   it("removal keeps the user's own work", () => {
     const d = { ...demo(), queue: [...demo().queue, item("mine", { channelId: "demo_ch_agro" })] };
@@ -143,9 +155,12 @@ describe("thumbnail", () => {
   });
   it("uses the worst background for its verdict", () => {
     const t = demo().thumbnails[0];
-    const by = (bg: string[]) => readability(t, 132, bg).find((c) => c.id === "contrast")?.level;
+    const plain = { ...t, outline: false };
+    const by = (bg: string[], d = plain) => readability(d, 132, bg).find((c) => c.id === "contrast")?.level;
     expect(by(["#000000"])).toBe("good");
     expect(by(["#000000", "#eeeeee"])).toBe("bad");
+    expect(by(["#eeeeee"], t)).toBe("warn");
+    expect(by(["#555555"], { ...t, textColor: "#333333" })).toBe("bad");
     expect(readability({ ...t, headline: "" }, 132, ["#000000"])[0].level).toBe("bad");
   });
 });

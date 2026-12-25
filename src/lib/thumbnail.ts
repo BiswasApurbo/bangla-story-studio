@@ -65,6 +65,8 @@ export function readability(d: ThumbnailDesign, drawnSize: number, bg: string[])
   const letters = visibleLength(d.headline);
   const ratio = Math.min(...bg.map((c) => contrastRatio(d.textColor, c)));
   const accent = Math.min(...bg.map((c) => contrastRatio(d.accentColor, c)));
+  // A black outline separates light letters from any photo, so it lifts a failing score one step.
+  const outlined = d.outline && contrastRatio(d.textColor, "#000000") >= 7;
   const phonePx = (drawnSize * PHONE_WIDTH[d.format]) / canvasSize(d.format).width;
   const checks: ReadabilityCheck[] = [
     {
@@ -76,8 +78,8 @@ export function readability(d: ThumbnailDesign, drawnSize: number, bg: string[])
     {
       id: "contrast",
       label: "Headline contrast",
-      detail: `${ratio.toFixed(1)}:1 (aim for 7:1)`,
-      level: ratio >= 7 ? "good" : ratio >= 4.5 ? "warn" : "bad",
+      detail: `${ratio.toFixed(1)}:1 (aim for 7:1)${ratio < 7 && outlined ? ", helped by the outline" : ""}`,
+      level: ratio >= 7 ? "good" : ratio >= 4.5 || outlined ? "warn" : "bad",
     },
     {
       id: "size",

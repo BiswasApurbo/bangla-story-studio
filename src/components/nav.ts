@@ -10,6 +10,7 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
+  { href: "/stories", bn: "গল্প", en: "Stories", icon: "stories", key: "s" },
   { href: "/channels", bn: "চ্যানেল", en: "Channels", icon: "channels", key: "c" },
 ];
 

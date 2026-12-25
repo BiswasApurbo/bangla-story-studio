@@ -17,6 +17,9 @@ export function addItem<K extends CollectionKey>(d: AppData, key: K, item: Item<
   return { ...d, [key]: [...d[key], item] };
 }
 
+/** Editing one of these makes it the user's own, so "Remove demo content" will not delete their work. */
+const ADOPTED: ReadonlySet<CollectionKey> = new Set(["stories", "characters", "locations", "symbols", "thumbnails"]);
+
 export function patchItem<K extends CollectionKey>(
   d: AppData,
   key: K,
@@ -25,9 +28,11 @@ export function patchItem<K extends CollectionKey>(
 ): AppData {
   return {
     ...d,
-    [key]: (d[key] as Item<K>[]).map((x) =>
-      x.id === id ? (typeof patch === "function" ? patch(x) : { ...x, ...patch }) : x,
-    ),
+    [key]: (d[key] as Item<K>[]).map((x) => {
+      if (x.id !== id) return x;
+      const next = typeof patch === "function" ? patch(x) : { ...x, ...patch };
+      return ADOPTED.has(key) && "demo" in next && next.demo ? { ...next, demo: false } : next;
+    }),
   };
 }
 
@@ -174,9 +179,20 @@ export function removeDemo(d: AppData): AppData {
   return { ...next, thumbnails: next.thumbnails.filter((t) => !t.demo) };
 }
 
+function restoreFields<T extends object>(current: T, before: T | undefined, after: T | undefined): T {
+  if (!before || !after || before === after) return current;
+  if (current === after) return before;
+  const out = { ...current };
+  for (const key of Object.keys(before) as (keyof T)[]) {
+    if (current[key] === after[key]) out[key] = before[key];
+  }
+  return out;
+}
+
 /**
  * Undoes one change without losing edits made after it: records the change
- * removed come back, records it altered are restored only if untouched since.
+ * removed come back, and in records it altered, each field goes back unless
+ * that field was edited again since.
  */
 export function undoChange(current: AppData, before: AppData, after: AppData): AppData {
   const next = { ...current };
@@ -190,7 +206,7 @@ export function undoChange(current: AppData, before: AppData, after: AppData): A
     const curIds = new Set(cur.map((x) => x.id));
     const merged = cur
       .filter((x) => !(aById.get(x.id) === x && !bById.has(x.id)))
-      .map((x) => (aById.get(x.id) === x ? (bById.get(x.id) ?? x) : x));
+      .map((x) => restoreFields(x, bById.get(x.id), aById.get(x.id)));
     b.forEach((x, i) => {
       if (!aById.has(x.id) && !curIds.has(x.id)) merged.splice(Math.min(i, merged.length), 0, x);
     });

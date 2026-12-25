@@ -10,7 +10,7 @@ import { getData, update, updateWithUndo, useData } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import { CapBadge, CapMeter, LimitButton } from "./cap";
 import {
-  Badge, Bn, Button, Checkbox, ConfirmDialog, DemoBadge, Dialog, EmptyState, Icon, NumberField, PageHeader, Panel,
+  Badge, Bn, Button, Checkbox, ConfirmDialog, DemoBadge, Dialog, EmptyState, Icon, IconButton, NumberField, PageHeader, Panel,
   SelectField, TextArea, TextField,
 } from "./ui";
 
@@ -74,7 +74,10 @@ export function Channels() {
                     <span className="mt-2 size-3 shrink-0 rounded-full" style={{ background: `var(--series-${c.colorSlot})` }} />
                     <div className="min-w-0 flex-1">
                       <h2 className="text-xl break-words"><Bn>{c.name || "Unnamed channel"}</Bn></h2>
-                      <p className="text-sm break-all text-muted">{[c.handle, c.tiktokHandle && `TikTok ${c.tiktokHandle}`].filter(Boolean).join(" · ") || "No handle"}</p>
+                      <p className="text-sm break-words text-muted">
+                        {c.handle || "No YouTube handle"}
+                        {c.tiktokHandle && <span className="block">TikTok {c.tiktokHandle}</span>}
+                      </p>
                     </div>
                     <DemoBadge show={c.demo} />
                   </div>
@@ -99,9 +102,9 @@ export function Channels() {
                   <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-4">
                     <Button small onClick={() => setEditing(c)}><Icon name="edit" className="size-4" /> Edit</Button>
                     <LimitButton channel={c} limited={status.state === "limited"} />
-                    <Button small variant="ghost" className="ml-auto" onClick={() => setDeleting(c)} aria-label={`Delete ${c.name}`}>
-                      <Icon name="trash" className="size-4" /> Delete
-                    </Button>
+                    <IconButton label={`Delete ${c.name || "channel"}`} className="ml-auto" onClick={() => setDeleting(c)}>
+                      <Icon name="trash" />
+                    </IconButton>
                   </div>
                 </Panel>
               </li>

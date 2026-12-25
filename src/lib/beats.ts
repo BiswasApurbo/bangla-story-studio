@@ -57,9 +57,13 @@ export function storyChecks(
   ];
   if (story.minSeconds > 0 || story.maxSeconds > 0) {
     const { seconds } = beatTotals(story.acts, paceFor(story, settings));
+    const range =
+      story.maxSeconds > 0
+        ? `lands in ${formatDuration(story.minSeconds)}–${formatDuration(story.maxSeconds)}`
+        : `runs at least ${formatDuration(story.minSeconds)}`;
     checks.push({
       id: "length",
-      label: `Narration lands in ${formatDuration(story.minSeconds)}–${formatDuration(story.maxSeconds)} (now ${formatDuration(seconds)})`,
+      label: `Narration ${range} (now ${formatDuration(seconds)})`,
       ok: rangeState(seconds, story.minSeconds, story.maxSeconds) === "in",
     });
   }
