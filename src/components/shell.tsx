@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useMaybeData, useSaveState } from "@/lib/store";
+import { SearchDialog } from "./search";
 import { dismissToast, useToasts } from "@/lib/toast";
 import { NAV, isActive, type NavItem } from "./nav";
 import { Bn, Button, Dialog, Icon, IconButton, cx } from "./ui";
@@ -16,7 +17,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const [help, setHelp] = useState(false);
-  useShortcuts(() => setHelp(true));
+  const [search, setSearch] = useState(false);
+  useShortcuts(() => setHelp(true), () => setSearch(true));
   const bottom = NAV.filter((n) => PRIMARY.includes(n.href));
 
   return (
@@ -27,6 +29,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface lg:flex">
         <Brand />
+        <div className="px-3 pb-2">
+          <button
+            type="button"
+            onClick={() => setSearch(true)}
+            className="flex min-h-11 w-full items-center gap-3 rounded-lg border border-control/60 bg-ink px-3 text-muted hover:border-control hover:text-text"
+          >
+            <Icon name="search" />
+            <span className="flex-1 text-left">Search</span>
+            <Kbd>/</Kbd>
+          </button>
+        </div>
         <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-2">
           <ul className="space-y-0.5">
             {NAV.map((n) => (
@@ -49,6 +62,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Brand />
           <div className="flex items-center gap-1">
             <SaveBadge />
+            <IconButton label="Search" className="size-11" onClick={() => setSearch(true)}>
+              <Icon name="search" />
+            </IconButton>
           </div>
         </header>
 
@@ -95,6 +111,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Dialog open={help} onClose={() => setHelp(false)} title="Keyboard shortcuts">
         <ShortcutList />
       </Dialog>
+      {data && <SearchDialog open={search} onClose={() => setSearch(false)} />}
       <Toaster />
     </div>
   );
@@ -189,25 +206,33 @@ function Toaster() {
 const isTyping = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
-/** "g" then a letter jumps to a page; "?" lists the shortcuts. */
-function useShortcuts(openHelp: () => void) {
+/** "/" or Ctrl/Cmd+K searches, "g" then a letter jumps to a page, "?" lists the shortcuts. */
+function useShortcuts(openHelp: () => void, openSearch: () => void) {
   const router = useRouter();
+  const armedAt = useRef(0);
   useEffect(() => {
-    let armed = 0;
     const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !document.querySelector("dialog[open]")) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target) || document.querySelector("dialog[open]")) return;
       if (e.key === "?") {
         e.preventDefault();
         openHelp();
-      } else if (Date.now() - armed < 1200) {
-        armed = 0;
+      } else if (e.key === "/") {
+        e.preventDefault();
+        openSearch();
+      } else if (Date.now() - armedAt.current < 1200) {
+        armedAt.current = 0;
         const hit = NAV.find((n) => n.key === e.key.toLowerCase());
         if (hit) {
           e.preventDefault();
           router.push(hit.href);
         }
       } else if (e.key === "g") {
-        armed = Date.now();
+        armedAt.current = Date.now();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -225,6 +250,15 @@ function ShortcutList() {
     <ul>
       <li className={row}>
         This list <Kbd>?</Kbd>
+      </li>
+      <li className={row}>
+        Search
+        <span className="flex items-center gap-1.5">
+          <Kbd>/</Kbd> or <Kbd>Ctrl K</Kbd>
+        </span>
+      </li>
+      <li className={row}>
+        Move a scene up or down <Kbd>Alt ↑ ↓</Kbd>
       </li>
       {NAV.map((n) => (
         <li key={n.href} className={row}>

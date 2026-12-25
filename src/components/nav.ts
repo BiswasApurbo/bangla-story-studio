@@ -18,6 +18,7 @@ export const NAV: NavItem[] = [
   { href: "/crosspost", bn: "ক্রস-পোস্ট", en: "Cross-post", icon: "crosspost", key: "x" },
   { href: "/analytics", bn: "হিসাব", en: "Analytics", icon: "analytics", key: "a" },
   { href: "/channels", bn: "চ্যানেল", en: "Channels", icon: "channels", key: "c" },
+  { href: "/settings", bn: "সেটিংস", en: "Settings", icon: "settings", key: "e" },
 ];
 
 export function isActive(href: string, path: string): boolean {
