@@ -147,6 +147,7 @@ export function demoData(now: Date): AppData {
     id: `demo_scene_${i}`,
     lines: s.lines.map((l, j) => ({ ...l, id: `demo_line_${i}_${j}` })),
     visual: visuals[i] ?? "",
+    characterIds: [...new Set(["demo_char_nila", ...s.characterIds])],
     locationId: s.actId === family.acts[0].id ? "demo_loc_wedding" : s.actId === family.acts[1].id ? "demo_loc_ghat" : null,
     status: i === 0 ? ("rendered" as const) : ("todo" as const),
   }));

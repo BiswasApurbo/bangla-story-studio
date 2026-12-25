@@ -13,6 +13,8 @@ export const NAV: NavItem[] = [
   { href: "/stories", bn: "গল্প", en: "Stories", icon: "stories", key: "s" },
   { href: "/library", bn: "চরিত্র ও উপকরণ", en: "Library", icon: "library", key: "l" },
   { href: "/thumbnails", bn: "থাম্বনেইল", en: "Thumbnails", icon: "thumbnails", key: "b" },
+  { href: "/queue", bn: "আপলোড কিউ", en: "Queue", icon: "queue", key: "q" },
+  { href: "/crosspost", bn: "ক্রস-পোস্ট", en: "Cross-post", icon: "crosspost", key: "x" },
   { href: "/channels", bn: "চ্যানেল", en: "Channels", icon: "channels", key: "c" },
 ];
 

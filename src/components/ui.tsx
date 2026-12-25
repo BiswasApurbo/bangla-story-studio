@@ -409,12 +409,14 @@ export function Dialog({
 }
 
 export function ConfirmDialog({
-  open, title, children, confirmLabel, onConfirm, onClose,
+  open, title, children, confirmLabel, onConfirm, onClose, variant = "danger",
 }: {
   open: boolean;
   title: string;
   children: React.ReactNode;
   confirmLabel: string;
+  /** "danger" is for losing something; use "primary" for "are you sure". */
+  variant?: "danger" | "primary";
   onConfirm: () => void;
   onClose: () => void;
 }) {
@@ -424,7 +426,7 @@ export function ConfirmDialog({
       <div className="mt-6 flex flex-wrap justify-end gap-2">
         <Button onClick={onClose}>Cancel</Button>
         <Button
-          variant="danger"
+          variant={variant}
           onClick={() => {
             onConfirm();
             onClose();
