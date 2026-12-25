@@ -14,7 +14,7 @@ export function SymbolTracker({ acts, symbols }: { acts: Act[]; symbols: Symboli
       {used.length === 0 ? (
         <p className="border-l-2 border-line pl-3 text-muted">No act uses an object yet. Pick or tag one inside an act and it shows up here.</p>
       ) : (
-        <div role="region" aria-labelledby="tracker-title" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-line">
+        <div role="region" aria-label="Symbol tracker table" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-line">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-line">

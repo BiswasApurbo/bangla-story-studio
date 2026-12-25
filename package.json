@@ -36,5 +36,8 @@
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
-  "description": "A production pipeline for animated Bangla story channels: from idea to upload queue in one system."
+  "description": "A production pipeline for animated Bangla story channels: from idea to upload queue in one system.",
+  "engines": {
+    "node": ">=22"
+  }
 }

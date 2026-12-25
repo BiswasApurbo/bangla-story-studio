@@ -18,7 +18,7 @@ export function StoryFrame({ children }: { children: React.ReactNode }) {
 
   if (!story) {
     return (
-      <EmptyState title="This story is not here" action={<LinkButton href="/stories" variant="primary">Back to stories</LinkButton>}>
+      <EmptyState page title="This story is not here" action={<LinkButton href="/stories" variant="primary">Back to stories</LinkButton>}>
         It may have been deleted, or it was made in another browser. Import a backup to bring it back.
       </EmptyState>
     );

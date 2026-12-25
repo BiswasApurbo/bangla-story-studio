@@ -315,10 +315,19 @@ export function PageHeader({
   );
 }
 
-export function EmptyState({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
+export function EmptyState({
+  title, children, action, page = false,
+}: {
+  title: string;
+  children?: React.ReactNode;
+  action?: React.ReactNode;
+  /** The whole page is this message, so its title is the page heading. */
+  page?: boolean;
+}) {
+  const Title = page ? "h1" : "p";
   return (
     <div className="rounded-xl border border-dashed border-control/60 px-5 py-10 text-center">
-      <p className="text-lg font-semibold">{title}</p>
+      <Title className="text-lg font-semibold">{title}</Title>
       {children && <p className="mx-auto mt-1 max-w-[52ch] text-muted">{children}</p>}
       {action && <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>

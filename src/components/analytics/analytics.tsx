@@ -278,7 +278,7 @@ function EntryTable({ entries, items, onEdit }: { entries: AnalyticsEntry[]; ite
   return (
     <section aria-labelledby="entries-h">
       <h3 id="entries-h" className="mb-3 text-xl">Your entries</h3>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="entries-h">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Entries table">
         <table className="w-full min-w-[36rem] text-left">
           <thead className="text-sm text-muted">
             <tr className="border-b border-line">

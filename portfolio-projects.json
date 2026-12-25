@@ -1,0 +1,31 @@
+{
+  "projects": [
+    {
+      "id": "bangla-story-studio",
+      "title": "Bangla Story Studio",
+      "tagline": "From idea to upload queue for animated Bangla story channels.",
+      "description": "A browser-based production pipeline for people who run several Bangla story channels on YouTube and TikTok. It covers beat sheets, shot lists, a character library, thumbnail text, upload planning with daily caps, cross-posting and a manual analytics log. All data stays in the browser.",
+      "category": "Web app",
+      "status": "Complete",
+      "year": 2026,
+      "repo": "https://github.com/BiswasApurbo/bangla-story-studio",
+      "demo": null,
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Vitest", "Canvas API"],
+      "highlights": [
+        "Structured beat sheet for 12-18 minute family stories, with narration time estimated from Bangla word counts",
+        "Bangla-safe text handling: conjuncts stay whole, and every code point survives save, export and import",
+        "Upload planner that respects daily caps, cooldowns and platform limits across channels",
+        "Thumbnail text designer with phone-size preview, contrast checks and PNG export",
+        "Analytics that only ever use numbers the creator typed in"
+      ],
+      "screenshots": [
+        "docs/screenshots/today.png",
+        "docs/screenshots/beat-sheet.png",
+        "docs/screenshots/scenes.png",
+        "docs/screenshots/thumbnails.png",
+        "docs/screenshots/queue.png",
+        "docs/screenshots/phone-today.png"
+      ]
+    }
+  ]
+}
