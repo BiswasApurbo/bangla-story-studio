@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { Dashboard } from "@/components/dashboard";
 
-export default function Home() {
-  redirect("/channels");
+export default function Page() {
+  return <Dashboard />;
 }
