@@ -1,0 +1,18 @@
+import type { IconName } from "./ui";
+
+export interface NavItem {
+  href: string;
+  bn: string;
+  en: string;
+  icon: IconName;
+  /** Second key of the "g then …" shortcut. */
+  key: string;
+}
+
+export const NAV: NavItem[] = [
+  { href: "/channels", bn: "চ্যানেল", en: "Channels", icon: "channels", key: "c" },
+];
+
+export function isActive(href: string, path: string): boolean {
+  return href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+}
