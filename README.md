@@ -2,6 +2,8 @@
 
 **Bangla Story Studio** is a production pipeline for animated Bangla story channels. It takes a video from idea to beat sheet, shot list, thumbnail, YouTube upload and TikTok cross-post, across several channels, in one place.
 
+**Live app:** https://bangla-story-studio-psi.vercel.app
+
 It runs entirely in the browser. There is no account, server, API key or tracking.
 
 ![Today page](docs/screenshots/today.png)

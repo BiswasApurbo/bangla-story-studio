@@ -9,7 +9,7 @@
       "status": "Complete",
       "year": 2026,
       "repo": "https://github.com/BiswasApurbo/bangla-story-studio",
-      "demo": null,
+      "demo": "https://bangla-story-studio-psi.vercel.app",
       "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Vitest", "Canvas API"],
       "highlights": [
         "Structured beat sheet for 12-18 minute family stories, with narration time estimated from Bangla word counts",
