@@ -57,6 +57,8 @@ npm run check      # all four, in order
 
 **Deploy to Vercel:** go to [vercel.com/new](https://vercel.com/new), import this repository, keep the detected Next.js settings and press Deploy. There are no environment variables.
 
+The live app is connected to this repository, so every push to `main` redeploys it.
+
 Data belongs to one browser and one web address. Work saved on `localhost` does not appear on the deployed site until you export it and import it there.
 
 ## How it is built
